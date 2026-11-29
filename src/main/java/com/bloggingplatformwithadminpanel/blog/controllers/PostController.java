@@ -46,7 +46,7 @@ public class PostController {
 	@Autowired
 	private FileService fileService;
 
-	@Value("${project.image}")
+	@Value("${project.image:/app/images}")
 	private String path;
 	
 	// create post
