@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
-
+import java.util.Map;
 import com.bloggingplatformwithadminpanel.blog.entities.User;
 import com.bloggingplatformwithadminpanel.blog.exceptions.ApiException;
 import com.bloggingplatformwithadminpanel.blog.payloads.CreateUserDto;
@@ -126,7 +126,9 @@ public class AuthController {
 	            .body(response);
 	}
 	@GetMapping("/csrf")
-	public ResponseEntity<Void> getCsrfToken(CsrfToken csrfToken) {
-	    return ResponseEntity.ok().build();
+	public ResponseEntity<Map<String, String>> getCsrfToken(CsrfToken csrfToken) {
+	    return ResponseEntity.ok(
+	        Map.of("token", csrfToken.getToken())
+	    );
 	}
 }
