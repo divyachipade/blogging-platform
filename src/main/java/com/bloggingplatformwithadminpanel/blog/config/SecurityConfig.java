@@ -64,6 +64,17 @@ public class SecurityConfig {
         	)
             .authorizeHttpRequests(auth -> auth
             	.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+            	.requestMatchers(
+            		    "/",
+            		    "/index.html",
+            		    "/login.html",
+            		    "/register.html",
+            		    "/css/**",
+            		    "/js/**",
+            		    "/images/**",
+            		    "/assets/**",
+            		    "/favicon.ico"
+            		).permitAll()
             	.requestMatchers("/ws", "/ws/**").permitAll()
                 .requestMatchers(PUBLIC_URLS).permitAll()
                 .requestMatchers("/api/users/**")
