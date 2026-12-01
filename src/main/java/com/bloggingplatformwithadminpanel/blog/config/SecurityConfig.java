@@ -82,6 +82,7 @@ public class SecurityConfig {
             		    "/favicon.ico"
             		).permitAll()
             	.requestMatchers("/ws", "/ws/**").permitAll()
+            	.requestMatchers("/api/v1/auth/**").permitAll()
                 .requestMatchers(PUBLIC_URLS).permitAll()
                 .requestMatchers("/api/users/**")
                 .hasAnyRole("ADMIN", "USER", "NORMAL")
