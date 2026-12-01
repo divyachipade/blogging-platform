@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Blogs — Blogging Platform </title>
+    <meta name="description"
+        content="Explore all blog posts on Blogging Platform — discover stories on tech, life, travel and more.">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header class="navbar glass">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">Blogging Platform</a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="allBlogs.html" class="nav-link active">Blogs</a>
+                <a href="create.html" class="nav-link" id="writeLink">Write</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="profile.html" class="nav-link" id="profileLink">Profile</a>
+                <div class="auth-links">
+                    <button id="themeToggle" class="btn btn-outline btn-sm">☀️</button>
+                    <a href="login.html" id="loginLink" class="btn btn-outline btn-sm">Login</a>
+                    <a href="register.html" id="registerLink" class="btn btn-primary btn-sm">Register</a>
+                    <button id="logoutBtn" class="btn btn-outline btn-sm hidden">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section fade-in">
+            <div class="text-center mb-8">
+                <h1>Explore All <span class="logo">Blogs</span></h1>
+                <p class="text-muted mt-4">Read different blogs shared by our users.</p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar mb-8">
+                <span class="search-icon">🔍</span>
+                <input id="searchInput" type="text" placeholder="Search by title..." />
+            </div>
+
+            <div id="allBlogsContainer" class="grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <a href="index.html">Blogging Platform</a> — Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <div id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/allBlogs.js"></script>
+</body>
+
+</html>

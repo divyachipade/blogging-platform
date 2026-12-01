@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Login</title>
+</head>
+<body>
+    <h2>Completing Google Login...</h2>
+    <p id="message">Please wait...</p>
+
+    
+<script>
+    (async function () {
+        try {
+            const params = new URLSearchParams(
+                window.location.hash.substring(1)
+            );
+
+            const userId = params.get("userId");
+            const email = params.get("email");
+            const name = params.get("name");
+
+            if (!userId || !email) {
+                throw new Error("Login information is missing.");
+            }
+
+            // Remove any old JWT stored in localStorage.
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+
+            // Store user information.
+            localStorage.setItem("userId", userId);
+            localStorage.setItem("email", email);
+            localStorage.setItem("name", name || email);
+
+            // Initialize CSRF cookie.
+            const csrfResponse = await fetch(
+                "http://127.0.0.1:8080/api/v1/auth/csrf",
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!csrfResponse.ok) {
+                throw new Error("Could not initialize security token.");
+            }
+
+            document.getElementById("message").textContent =
+                "Login successful! Redirecting...";
+
+            window.location.replace("profile.html");
+
+        } catch (error) {
+            console.error("Google login error:", error);
+
+            document.getElementById("message").textContent =
+                "Google login failed. Please try again.";
+        }
+    })();
+</script>
+
+</body>
+</html>

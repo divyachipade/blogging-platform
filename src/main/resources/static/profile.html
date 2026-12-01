@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile — Blogging Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar glass">
+        <div class="container nav-wrapper">
+
+            <a href="index.html" class="logo">
+                Blogging Platform
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="allBlogs.html" class="nav-link">Blogs</a>
+                <a href="create.html" class="nav-link">Write</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+
+                <div class="auth-links">
+
+                    <button id="themeToggle"
+                            class="btn btn-outline btn-sm"
+                            type="button">
+                        ☀️
+                    </button>
+
+                    <a href="login.html"
+                       id="loginLink"
+                       class="btn btn-outline btn-sm">
+                        Login
+                    </a>
+
+                    <a href="register.html"
+                       id="registerLink"
+                       class="btn btn-primary btn-sm">
+                        Register
+                    </a>
+
+                    <button id="logoutBtn"
+                            class="btn btn-outline btn-sm hidden"
+                            type="button">
+                        Logout
+                    </button>
+
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- Profile Section -->
+    <section class="profile-hero fade-in">
+
+        <img
+            id="profileImage"
+            src="https://ui-avatars.com/api/?name=User"
+            class="profile-avatar"
+            alt="Profile Avatar"
+        >
+
+        <button
+            class="btn btn-primary"
+            type="button"
+            onclick="openEditModal()">
+            Edit Profile
+        </button>
+
+        <h1 id="userName">Loading...</h1>
+
+        <p id="userEmail">Loading...</p>
+
+        <p
+            id="userAbout"
+            class="text-muted"
+            style="max-width:480px; margin:0 auto 1rem; font-size:0.9rem;">
+        </p>
+
+    </section>
+
+
+    <!-- Profile Statistics and Articles -->
+    <main class="container">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2 id="totalBlogs">0</h2>
+                <p>Total Blogs</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="memberSince">—</h2>
+                <p>Member Since</p>
+            </div>
+
+        </div>
+
+        <!-- My Articles -->
+        <section class="section" style="padding-top:0;">
+
+            <h2 class="mb-8">My Articles</h2>
+
+            <div id="myBlogsList" class="grid"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Edit Profile Modal -->
+    <div id="editModal" class="modal" style="display:none;">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h3>Edit Profile</h3>
+
+                <button
+                    class="modal-close"
+                    type="button"
+                    onclick="closeEditModal()">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <!-- Name -->
+            <div class="form-group">
+
+                <label for="editName" class="form-label">
+                    Name
+                </label>
+
+                <input
+                    class="form-input"
+                    type="text"
+                    id="editName"
+                    placeholder="Your name"
+                    minlength="4"
+                    required
+                >
+
+                <span
+                    class="form-error"
+                    id="editNameError">
+                    Name must be at least 4 characters.
+                </span>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+
+                <label for="editEmail" class="form-label">
+                    Email
+                </label>
+
+                <input
+                    class="form-input"
+                    type="email"
+                    id="editEmail"
+                    placeholder="Your email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- About -->
+            <div class="form-group">
+
+                <label for="editAbout" class="form-label">
+                    About
+                </label>
+
+                <textarea
+                    class="form-textarea"
+                    id="editAbout"
+                    rows="3"
+                    placeholder="Tell something about yourself...">
+                </textarea>
+
+            </div>
+
+
+            <!-- Profile Photo -->
+            <div class="form-group">
+
+                <label for="editPhoto" class="form-label">
+                    Profile Photo
+                </label>
+
+                <input
+                    class="form-input"
+                    type="file"
+                    id="editPhoto"
+                    accept="image/png, image/jpeg, image/webp">
+                
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+
+                <label for="editPassword" class="form-label">
+                    New Password
+
+                    <span style="font-weight:400; opacity:0.6;">
+                        (leave blank to keep)
+                    </span>
+                </label>
+
+                <input
+                    class="form-input"
+                    type="password"
+                    id="editPassword"
+                    placeholder="New password"
+                    autocomplete="new-password"
+                >
+
+                <span
+                    class="form-error"
+                    id="editPasswordError">
+                    Password must meet the required length.
+                </span>
+
+            </div>
+
+
+            <!-- Modal Buttons -->
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-outline"
+                    type="button"
+                    onclick="closeEditModal()">
+                    Cancel
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    id="saveProfileBtn"
+                    type="button"
+                    onclick="saveProfile()">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+
+            <p>
+                &copy; 2026
+                <a href="index.html">Blogging Platform</a>
+                - Crafted with passion.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- Notifications -->
+    <div id="toastContainer"></div>
+
+
+    <!-- JavaScript -->
+    <script src="js/utils.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

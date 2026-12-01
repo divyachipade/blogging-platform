@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogging Platform — Share Your Ideas With The World</title>
+  <meta name="description" content="A premium blogging platform to create, publish and discover stories.">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar glass">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">Blogging Platform</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="allBlogs.html" class="nav-link">Blogs</a>
+        <a href="create.html" class="nav-link" id="writeLink">Write</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="profile.html" class="nav-link" id="profileLink">Profile</a>
+        <div class="auth-links">
+
+          <button id="notificationBell" class="btn btn-outline btn-sm"
+        title="Notifications" aria-label="Notifications">
+  🔔
+  <span id="notificationCount" class="notification-count hidden">0</span>
+</button>
+
+                <button id="themeToggle" class="btn btn-outline btn-sm">☀️</button>
+          <a href="login.html" id="loginLink" class="btn btn-outline btn-sm">Login</a>
+          <a href="register.html" id="registerLink" class="btn btn-primary btn-sm">Register</a>
+          <button id="logoutBtn" class="btn btn-outline btn-sm hidden">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero fade-in">
+      <div class="container">
+        <h1>Share Your Ideas <span class="logo">With The World</span></h1>
+        <p class="hero-sub">A premium space to create, publish, and discover stories — beautifully crafted for writers
+          and readers alike.</p>
+        <div class="hero-actions">
+          <a href="create.html" class="btn btn-primary btn-lg">✍️ Start Writing</a>
+          <a href="allBlogs.html" class="btn btn-outline btn-lg">📖 Explore Blogs</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- SEARCH -->
+      <section class="section" style="padding-top: 1rem;">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="text" placeholder="Search by title or author..." />
+        </div>
+      </section>
+
+      <!-- LATEST BLOGS -->
+      <section id="latestBlogs" class="section" style="padding-top: 1.5rem;">
+        <h2 class="mb-8">Latest Blogs</h2>
+        <div id="latestBlogsContainer" class="grid">
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <a href="index.html">Blogging Platform </a> — Crafted with passion.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.1.0/bundles/stomp.umd.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/index.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+
+</html>

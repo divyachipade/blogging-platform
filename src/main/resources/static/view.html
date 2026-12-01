@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Blog - Blogging Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar glass">
+        <div class="container nav-wrapper">
+
+            <a href="index.html" class="logo">Blogging Platform</a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="allBlogs.html" class="nav-link">Blogs</a>
+                <a href="create.html" class="nav-link" id="writeLink">Write</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="profile.html" class="nav-link" id="profileLink">Profile</a>
+
+                <a href="admin/dashboard.html"
+                   class="nav-link hidden"
+                   id="adminLink">Admin</a>
+
+                <div class="auth-links">
+                    <a href="login.html"
+                       id="loginLink"
+                       class="btn btn-outline btn-sm">Login</a>
+
+                    <a href="register.html"
+                       id="registerLink"
+                       class="btn btn-primary btn-sm">Register</a>
+
+                    <button id="logoutBtn"
+                            class="btn btn-outline btn-sm hidden"
+                            type="button">Logout</button>
+                </div>
+
+                <button id="themeToggle"
+                        class="btn btn-outline btn-sm"
+                        type="button">☀️</button>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Blog Content -->
+    <main class="container post-page" id="postContent">
+
+        <!-- Loading Skeleton -->
+        <div id="skeleton">
+            <div class="skeleton skeleton-text skeleton-title"></div>
+            <div class="skeleton skeleton-text skeleton-meta"></div>
+            <div class="skeleton skeleton-img skeleton-cover"></div>
+            <div class="skeleton skeleton-text"></div>
+            <div class="skeleton skeleton-text skeleton-short"></div>
+            <div class="skeleton skeleton-text"></div>
+        </div>
+
+        <!-- Blog loaded by JavaScript -->
+        <article id="postArticle" class="hidden fade-in"></article>
+
+        <!-- Comments Section -->
+        <section class="comments-section hidden" id="commentsSection">
+
+            <div class="comments-heading">
+                <div>
+                    <h3>💬 Comments</h3>
+                    <p class="comments-subtitle">
+                        Share your thoughts with the community.
+                    </p>
+                </div>
+
+                <span class="comments-badge" id="commentsCount">
+                    0 Comments
+                </span>
+            </div>
+
+            <!-- Comments List -->
+            <div id="commentsList" aria-live="polite">
+                <p class="comments-empty">Loading comments...</p>
+            </div>
+
+            <!-- Like Button -->
+            <div class="like-wrapper">
+                <button id="likeBtn"
+                        onclick="likeBlog()"
+                        class="btn btn-primary"
+                        type="button">
+                    ❤️ Like (<span id="like-count">0</span>)
+                </button>
+            </div>
+
+            <!-- Comment Form -->
+            <div class="comment-form" id="commentForm">
+                <h4>✍️ Leave a Comment</h4>
+
+                <div class="form-group">
+                    <textarea
+                        class="form-textarea"
+                        id="commentInput"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="Share your thoughts..."
+                        aria-label="Write your comment"></textarea>
+
+                    <div class="comment-form-footer">
+                        <span class="form-error" id="commentError">
+                            Please enter a comment.
+                        </span>
+
+                        <span class="character-count" id="commentCharCount">
+                            0 / 2000
+                        </span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary"
+                        id="submitCommentBtn"
+                        onclick="submitComment()"
+                        type="button">
+                    Post Comment ✨
+                </button>
+            </div>
+
+            <!-- Login Prompt -->
+            <div class="hidden" id="loginPrompt">
+                <p class="text-muted mb-4">
+                    You must be logged in to comment.
+                </p>
+
+                <a href="login.html" class="btn btn-primary btn-sm">
+                    Sign In
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026
+                <a href="index.html">Blogging Platform</a>
+            </p>
+        </div>
+    </footer>
+
+    <div id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/utils.js"></script>
+    <script src="js/view.js"></script>
+
+</body>
+</html>

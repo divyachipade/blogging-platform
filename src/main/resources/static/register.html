@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Mobile responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register — Blogging Platform</title>
+
+    <!-- Page description -->
+    <meta name="description"
+          content="Register a free Blogging Platform account and start publishing your stories today.">
+
+    <!-- CSS file -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Register page -->
+    <div class="auth-wrapper">
+
+        <!-- Register box -->
+        <div class="auth-card fade-in">
+
+            <!-- Logo and message -->
+            <div class="auth-logo">
+
+                <div class="logo">
+                    Blogging Platform
+                </div>
+
+                <p>Create your free account today.</p>
+
+            </div>
+
+
+            <!-- Heading -->
+            <h2>Register Account</h2>
+
+
+            <!-- Register Form -->
+            <form id="registerForm" novalidate>
+
+                <!-- Name -->
+                <div class="form-group">
+
+                    <label class="form-label" for="name">
+                        Name
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <span class="form-error" id="nameError">
+                        Name must be at least 4 characters.
+                    </span>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label class="form-label" for="email">
+                        Email
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <span class="form-error" id="emailError">
+                        Please enter a valid email.
+                    </span>
+
+                </div>
+
+
+                <!-- Password -->
+               
+<div class="form-group">
+
+    <label class="form-label" for="password">
+        Password
+    </label>
+
+    <div class="password-wrapper">
+        <input
+            class="form-input"
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            autocomplete="new-password"
+            required
+        >
+
+        <button
+            type="button"
+            class="toggle-password"
+            id="togglePassword"
+            aria-label="Show password"
+        >👁</button>
+    </div>
+
+    <span class="form-error" id="passwordError">
+        Password must contain uppercase, lowercase, number, special symbol and minimum 8 characters.
+    </span>
+
+</div>
+
+
+
+                <!-- About -->
+                <div class="form-group">
+
+                    <label class="form-label" for="about">
+                        About You
+                        <span style="font-weight:400; opacity:0.6;">
+                            (optional)
+                        </span>
+                    </label>
+
+                    <textarea
+                        class="form-textarea"
+                        id="about"
+                        placeholder="Tell us a little about yourself..."
+                        rows="3"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Register Button -->
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-full btn-lg"
+                    id="submitBtn"
+                >
+                    Register Account
+                </button>
+
+            </form>
+
+
+            <!-- Login link -->
+            <p class="auth-divider">
+                Already have an account?
+                <a href="login.html">Login →</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast message -->
+    <div id="toastContainer"></div>
+
+
+    <!-- JavaScript files -->
+    <script src="js/utils.js"></script>
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>

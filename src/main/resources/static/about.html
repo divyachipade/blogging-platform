@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Blogging Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <header class="navbar glass">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">Blogging Platform</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="allBlogs.html" class="nav-link">Blogs</a>
+        <a href="create.html" class="nav-link" id="writeLink">Write</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="profile.html" class="nav-link" id="profileLink">Profile</a>
+        <div class="auth-links">
+            <button id="themeToggle" class="btn btn-outline btn-sm">☀️</button>
+          <a href="login.html" id="loginLink" class="btn btn-outline btn-sm">Login</a>
+          <a href="register.html" id="registerLink" class="btn btn-primary btn-sm">Register</a>
+          <button id="logoutBtn" class="btn btn-outline btn-sm hidden">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="about-hero fade-in">
+    <div class="container">
+      <h1>About <span class="logo">Blogging Platform</span></h1>
+      <p>Empowering writers to share ideas with the world 🌍</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card fade-in">
+        <h2>🚀 Our Mission</h2>
+        <p>Our mission is to provide a simple, powerful, and secure blogging platform where users can create, publish,
+          and manage blogs effortlessly.</p>
+      </div>
+      <div class="about-card fade-in">
+        <h2>💡 What We Offer</h2>
+        <ul>
+          <li>Create &amp; publish blog posts</li>
+          <li>Upload cover images</li>
+          <li>Read and comment on posts</li>
+          <li>Secure JWT authentication</li>
+          <li>Dark &amp; light theme</li>
+        </ul>
+      </div>
+      <div class="about-card fade-in">
+        <h2>👨‍💻 Built With</h2>
+        <p>
+          <strong>Frontend:</strong> HTML, CSS, JavaScript<br />
+          <strong>Backend:</strong> Spring Boot + JWT<br />
+          <strong>Database:</strong> MySQL<br />
+          <strong>Security:</strong> Spring Security
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <a href="index.html">Blogging Platform</a> — Crafted with passion.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+</body>
+
+</html>

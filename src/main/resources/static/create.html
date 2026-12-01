@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="mr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Post — Blogging Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <header class="navbar glass">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">Blogging Platform</a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="allBlogs.html" class="nav-link">Blogs</a>
+        <a href="create.html" class="nav-link active">Write</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+
+        <div class="auth-links">
+          <button id="themeToggle" class="btn btn-outline btn-sm">☀️</button>
+          <a href="login.html" id="loginLink" class="btn btn-outline btn-sm">Login</a>
+          <a href="register.html" id="registerLink" class="btn btn-primary btn-sm">Register</a>
+          <button id="logoutBtn" class="btn btn-outline btn-sm hidden">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="create-wrapper">
+    <div class="create-card fade-in">
+
+      <h1>✍️ Write a New Blog</h1>
+
+      <form id="createPostForm">
+
+        <!-- Article Language -->
+        <div class="form-group">
+          <label class="form-label" for="language"
+            data-mr="लेखाची भाषा"
+            data-hi="लेख की भाषा"
+            data-en="Article Language">
+            लेखाची भाषा
+          </label>
+
+         <select class="form-select" id="language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+            
+          </select>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label" for="categoryId"
+            data-mr="श्रेणी"
+            data-hi="श्रेणी"
+            data-en="Category">
+            श्रेणी
+          </label>
+
+          <select class="form-select" id="categoryId" required></select>
+
+          <span class="form-error" id="categoryError"
+            data-mr="कृपया श्रेणी निवडा."
+            data-hi="कृपया श्रेणी चुनें।"
+            data-en="Please select a category.">
+            कृपया श्रेणी निवडा.
+          </span>
+        </div>
+
+        <!-- Title -->
+        <div class="form-group">
+          <label class="form-label" for="title"
+            data-mr="शीर्षक"
+            data-hi="शीर्षक"
+            data-en="Title">
+            शीर्षक
+          </label>
+
+          <input class="form-input"
+            type="text"
+            id="title"
+            placeholder="तुमच्या लेखाचे शीर्षक लिहा..."
+            required />
+
+          <span class="form-error" id="titleError"
+            data-mr="शीर्षक रिकामे ठेवू नका."
+            data-hi="शीर्षक खाली न छोड़ें।"
+            data-en="Title cannot be empty.">
+            शीर्षक रिकामे ठेवू नका.
+          </span>
+        </div>
+
+        <!-- Content -->
+        <div class="form-group">
+          <label class="form-label" for="content"
+            data-mr="मजकूर"
+            data-hi="सामग्री"
+            data-en="Content">
+            मजकूर
+          </label>
+
+          <textarea class="form-textarea"
+            id="content"
+            placeholder="तुमचा लेख येथे लिहा..."
+            rows="10"
+            required></textarea>
+
+          <span class="form-error" id="contentError"
+            data-mr="मजकूर रिकामा ठेवू नका."
+            data-hi="सामग्री खाली न छोड़ें।"
+            data-en="Content cannot be empty.">
+            मजकूर रिकामा ठेवू नका.
+          </span>
+        </div>
+
+        <!-- Cover Image -->
+        <div class="form-group">
+          <label class="form-label" for="image"
+            data-mr="मुख्य चित्र"
+            data-hi="मुख्य चित्र"
+            data-en="Cover Image">
+            मुख्य चित्र
+          </label>
+
+          <span
+            data-mr="(ऐच्छिक)"
+            data-hi="(वैकल्पिक)"
+            data-en="(optional)">
+            (ऐच्छिक)
+          </span>
+
+          <div class="file-input-wrapper">
+            <div class="file-icon">🖼️</div>
+
+            <p
+              data-mr="चित्र अपलोड करण्यासाठी क्लिक करा"
+              data-hi="चित्र अपलोड करने के लिए क्लिक करें"
+              data-en="Click to upload an image">
+              चित्र अपलोड करण्यासाठी क्लिक करा
+            </p>
+
+            <p class="file-hint"
+              data-mr="PNG, JPG, GIF — कमाल 10MB"
+              data-hi="PNG, JPG, GIF — अधिकतम 10MB"
+              data-en="PNG, JPG, GIF — maximum 10MB">
+              PNG, JPG, GIF — कमाल 10MB
+            </p>
+
+            <input type="file" id="image" accept="image/*" />
+          </div>
+
+          <p class="file-name" id="fileName"></p>
+        </div>
+
+        <!-- Publish -->
+        <button type="submit"
+          class="btn btn-primary btn-full btn-lg"
+          id="submitBtn">
+          🚀 ब्लॉग प्रकाशित करा
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@indic-transliteration/sanscript@1.3.3/sanscript.js"></script>
+  <script src="js/create.js"></script>
+
+</body>
+</html>
