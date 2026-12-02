@@ -93,6 +93,9 @@ public class AuthController {
 	@PostMapping("/register")
 	public ResponseEntity<JwtAuthResponse> registerUser(@RequestBody CreateUserDto userDto) {
 
+	    System.out.println("========== REGISTER API CALLED ==========");
+
+
 	    // 1. Create user
 	    CreateUserDto registeredUser = this.userService.registerNewUser(userDto);
 
