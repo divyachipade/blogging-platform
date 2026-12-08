@@ -52,7 +52,7 @@ public class AuthController {
 		
 		ResponseCookie cookie = ResponseCookie.from("JWT_TOKEN", token)
 		        .httpOnly(true)
-		        .secure(false)
+		        .secure(true)
 		        .path("/")
 		        .maxAge(Duration.ofDays(1))
 		        .sameSite("Lax")
@@ -111,7 +111,7 @@ public class AuthController {
 	    // 5. Create HttpOnly JWT cookie
 	    ResponseCookie cookie = ResponseCookie.from("JWT_TOKEN", token)
 	            .httpOnly(true)
-	            .secure(false)
+	            .secure(true)
 	            .path("/")
 	            .maxAge(Duration.ofDays(1))
 	            .sameSite("Lax")

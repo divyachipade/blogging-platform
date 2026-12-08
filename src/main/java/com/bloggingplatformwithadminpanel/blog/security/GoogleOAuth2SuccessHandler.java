@@ -82,29 +82,28 @@ public class GoogleOAuth2SuccessHandler implements AuthenticationSuccessHandler 
         String token = jwtTokenHelper.generateToken(user);
 
      // Create HttpOnly JWT Cookie
-     ResponseCookie jwtCookie = ResponseCookie.from("JWT_TOKEN", token)
-             .httpOnly(true)
-             .secure(false)
-             .path("/")
-             .maxAge(Duration.ofDays(1))
-             .sameSite("Lax")
-             .build();
+        ResponseCookie jwtCookie = ResponseCookie.from("JWT_TOKEN", token)
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .maxAge(Duration.ofDays(1))
+                .sameSite("Lax")
+                .build();
 
-     response.addHeader("Set-Cookie", jwtCookie.toString());
-
+        response.addHeader("Set-Cookie", jwtCookie.toString());
 
   // Redirect to frontend callback
-     String redirectUrl =
-             "http://127.0.0.1:5500/google-callback.html"
-             + "#userId=" + user.getId()
-             + "&email=" + java.net.URLEncoder.encode(
-                     user.getEmail(),
-                     java.nio.charset.StandardCharsets.UTF_8)
-             + "&name=" + java.net.URLEncoder.encode(
-                     user.getName(),
-                     java.nio.charset.StandardCharsets.UTF_8);
+        String redirectUrl =
+                "https://blogging-platform-production-11fe7488.up.railway.app/google-callback.html"
+                + "#userId=" + user.getId()
+                + "&email=" + java.net.URLEncoder.encode(
+                        user.getEmail(),
+                        java.nio.charset.StandardCharsets.UTF_8)
+                + "&name=" + java.net.URLEncoder.encode(
+                        user.getName(),
+                        java.nio.charset.StandardCharsets.UTF_8);
 
-     response.sendRedirect(redirectUrl);
+        response.sendRedirect(redirectUrl);
 
 }
 }
