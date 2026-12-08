@@ -1,6 +1,8 @@
 package com.bloggingplatformwithadminpanel.blog.config;
 
 import java.util.List;
+
+import jakarta.servlet.DispatcherType;
 import com.bloggingplatformwithadminpanel.blog.security.GoogleOAuth2SuccessHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -62,35 +64,46 @@ public class SecurityConfig {
         	    .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
         	    .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
         	)
-            .authorizeHttpRequests(auth -> auth
-            	.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-            	.requestMatchers(
-            		    "/",
-            		    "/index.html",
-            		    "/login.html",
-            		    "/register.html",
-            		    "/about.html",
-            		    "/allBlogs.html",
-            		    "/create.html",
-            		    "/profile.html",
-            		    "/view.html",
-            		    "/google-callback.html",
-            		    "/css/**",
-            		    "/js/**",
-            		    "/images/**",
-            		    "/assets/**",
-            		    "/favicon.ico"
-            		).permitAll()
-            	.requestMatchers("/ws", "/ws/**").permitAll()
-            	.requestMatchers("/api/v1/auth/**").permitAll()
-                .requestMatchers(PUBLIC_URLS).permitAll()
-                .requestMatchers("/api/users/**")
-                .hasAnyRole("ADMIN", "USER", "NORMAL")
-                .requestMatchers("/api/posts/**").permitAll() 
-                .requestMatchers("/api/post/image/**").permitAll()
-                
-                .anyRequest().authenticated()
-            )
+        .authorizeHttpRequests(auth -> auth
+
+        	    // Allow Spring Boot error dispatch
+        	    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+        	    .requestMatchers("/error").permitAll()
+
+        	    // Allow CORS preflight requests
+        	    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+        	    // Public frontend pages
+        	    .requestMatchers(
+        	        "/",
+        	        "/index.html",
+        	        "/login.html",
+        	        "/register.html",
+        	        "/about.html",
+        	        "/allBlogs.html",
+        	        "/create.html",
+        	        "/profile.html",
+        	        "/view.html",
+        	        "/google-callback.html",
+        	        "/css/**",
+        	        "/js/**",
+        	        "/images/**",
+        	        "/assets/**",
+        	        "/favicon.ico"
+        	    ).permitAll()
+
+        	    .requestMatchers("/ws", "/ws/**").permitAll()
+
+        	    // Public API endpoints
+        	    .requestMatchers(PUBLIC_URLS).permitAll()
+
+        	    // Protected user APIs
+        	    .requestMatchers("/api/users/**")
+        	    .hasAnyRole("ADMIN", "USER", "NORMAL")
+
+        	    // All other requests require authentication
+        	    .anyRequest().authenticated()
+        	)
 
 .exceptionHandling(ex -> ex
     .authenticationEntryPoint(entryPoint)
