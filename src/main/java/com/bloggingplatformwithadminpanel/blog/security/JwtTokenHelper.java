@@ -2,11 +2,12 @@
 package com.bloggingplatformwithadminpanel.blog.security;
 
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
+
+import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,31 +15,59 @@ import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 
 @Component
 public class JwtTokenHelper {
 
-    private static final long JWT_TOKEN_VALIDITY = 60 * 60 * 1000;
+    private final SecretKey secretKey;
 
-    private final Key key;
+    // Token validity: 24 hours
+    private static final long JWT_TOKEN_VALIDITY =
+            24 * 60 * 60 * 1000L;
 
     public JwtTokenHelper(@Value("${JWT_SECRET}") String secret) {
-        this.key = Keys.hmacShaKeyFor(
-            secret.getBytes(StandardCharsets.UTF_8)
+
+        if (secret == null ||
+                secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalArgumentException(
+                    "JWT_SECRET must contain at least 32 bytes"
+            );
+        }
+
+        this.secretKey = Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
         );
     }
 
+    // Generate JWT token
+    public String generateToken(UserDetails userDetails) {
+
+        Map<String, Object> claims = new HashMap<>();
+
+        return Jwts.builder()
+                .setClaims(claims)
+                .setSubject(userDetails.getUsername())
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(
+                        System.currentTimeMillis() + JWT_TOKEN_VALIDITY
+                ))
+                .signWith(secretKey)
+                .compact();
+    }
+
+    // Get username from token
     public String getUsernameFromToken(String token) {
-        return getClaimsFromToken(token, Claims::getSubject);
+        return getClaimFromToken(token, Claims::getSubject);
     }
 
+    // Get expiration date
     public Date getExpirationDateFromToken(String token) {
-        return getClaimsFromToken(token, Claims::getExpiration);
+        return getClaimFromToken(token, Claims::getExpiration);
     }
 
-    public <T> T getClaimsFromToken(
+    // Get specific claim
+    public <T> T getClaimFromToken(
             String token,
             Function<Claims, T> claimsResolver) {
 
@@ -46,47 +75,23 @@ public class JwtTokenHelper {
         return claimsResolver.apply(claims);
     }
 
+    // Get all claims
     private Claims getAllClaimsFromToken(String token) {
+
         return Jwts.parserBuilder()
-                .setSigningKey(key)
+                .setSigningKey(secretKey)
                 .build()
                 .parseClaimsJws(token)
                 .getBody();
     }
 
+    // Check token expiration
     private Boolean isTokenExpired(String token) {
         final Date expiration = getExpirationDateFromToken(token);
         return expiration.before(new Date());
     }
 
-    public String generateToken(UserDetails userDetails) {
-
-        Map<String, Object> claims = new HashMap<>();
-
-        claims.put("roles", userDetails.getAuthorities()
-                .stream()
-                .map(auth -> auth.getAuthority())
-                .toList());
-
-        return doGenerateToken(claims, userDetails.getUsername());
-    }
-
-    private String doGenerateToken(
-            Map<String, Object> claims,
-            String subject) {
-
-        return Jwts.builder()
-                .setClaims(claims)
-                .setSubject(subject)
-                .setIssuedAt(new Date())
-                .setExpiration(
-                    new Date(System.currentTimeMillis()
-                    + JWT_TOKEN_VALIDITY * 1000)
-                )
-                .signWith(key, SignatureAlgorithm.HS512)
-                .compact();
-    }
-
+    // Validate token
     public Boolean validateToken(
             String token,
             UserDetails userDetails) {

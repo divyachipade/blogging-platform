@@ -2,12 +2,12 @@ package com.bloggingplatformwithadminpanel.blog.config;
 
 import java.util.List;
 
-import jakarta.servlet.DispatcherType;
-import com.bloggingplatformwithadminpanel.blog.security.GoogleOAuth2SuccessHandler;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -19,14 +19,18 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+
 import com.bloggingplatformwithadminpanel.blog.security.CustomUserDetailService;
+import com.bloggingplatformwithadminpanel.blog.security.GoogleOAuth2SuccessHandler;
 import com.bloggingplatformwithadminpanel.blog.security.JwtAuthenticationEntryPoint;
 import com.bloggingplatformwithadminpanel.blog.security.JwtAuthenticationFilter;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
+import jakarta.servlet.DispatcherType;
 
 @Configuration
 @EnableMethodSecurity

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,60 +7,66 @@
     <title>Google Login</title>
 </head>
 <body>
+
     <h2>Completing Google Login...</h2>
     <p id="message">Please wait...</p>
 
-    
-<script>
-    (async function () {
-        try {
-            const params = new URLSearchParams(
-                window.location.hash.substring(1)
-            );
+    <script>
+        (async function () {
+            try {
+                const params = new URLSearchParams(
+                    window.location.hash.substring(1)
+                );
 
-            const userId = params.get("userId");
-            const email = params.get("email");
-            const name = params.get("name");
+                const userId = params.get("userId");
+                const email = params.get("email");
+                const name = params.get("name");
 
-            if (!userId || !email) {
-                throw new Error("Login information is missing.");
-            }
-
-            // Remove any old JWT stored in localStorage.
-            localStorage.removeItem("token");
-            localStorage.removeItem("role");
-
-            // Store user information.
-            localStorage.setItem("userId", userId);
-            localStorage.setItem("email", email);
-            localStorage.setItem("name", name || email);
-
-            // Initialize CSRF cookie.
-            const csrfResponse = await fetch(
-                "http://127.0.0.1:8080/api/v1/auth/csrf",
-                {
-                    method: "GET",
-                    credentials: "include"
+                if (!userId || !email) {
+                    throw new Error("Login information is missing.");
                 }
-            );
 
-            if (!csrfResponse.ok) {
-                throw new Error("Could not initialize security token.");
+                // Remove old JWT stored in localStorage.
+                localStorage.removeItem("token");
+                localStorage.removeItem("role");
+
+                // Store user information.
+                localStorage.setItem("userId", userId);
+                localStorage.setItem("email", email);
+                localStorage.setItem("name", name || email);
+
+                // Use the current website's origin.
+                const API_BASE = window.location.origin;
+
+                // Initialize CSRF cookie.
+                const csrfResponse = await fetch(
+                    `${API_BASE}/api/v1/auth/csrf`,
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!csrfResponse.ok) {
+                    throw new Error(
+                        "Could not initialize security token. HTTP " +
+                        csrfResponse.status
+                    );
+                }
+
+                document.getElementById("message").textContent =
+                    "Login successful! Redirecting...";
+
+                window.location.replace("profile.html");
+
+            } catch (error) {
+                console.error("Google login error:", error);
+
+                document.getElementById("message").textContent =
+                    "Google login failed. Please try again.";
             }
-
-            document.getElementById("message").textContent =
-                "Login successful! Redirecting...";
-
-            window.location.replace("profile.html");
-
-        } catch (error) {
-            console.error("Google login error:", error);
-
-            document.getElementById("message").textContent =
-                "Google login failed. Please try again.";
-        }
-    })();
-</script>
+        })();
+    </script>
 
 </body>
 </html>

@@ -35,7 +35,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api")
 public class PostController {

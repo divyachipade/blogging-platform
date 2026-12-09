@@ -5,11 +5,7 @@
 
 // ========================
 // GLOBAL CONFIG
-const API_BASE =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-        ? "https://blogging-platform-production-11fe7488.up.railway.app"
-        : window.location.origin;
+const API_BASE = window.location.origin;
 
 // ========================
 // TOAST NOTIFICATIONS
