@@ -84,11 +84,10 @@ if (!csrfRes.ok) {
 }
 
 // Read raw CSRF token from XSRF-TOKEN cookie
-const csrfData = await csrfRes.json();
-const csrfToken = csrfData.token;
+const csrfToken = getCsrfToken();
 
 if (!csrfToken) {
-    throw new Error("CSRF token not received");
+    throw new Error("CSRF cookie not found");
 }
     // Then register user
     const res = await fetch(`${Blog.API_BASE}/api/v1/auth/register`, {
