@@ -94,7 +94,7 @@ public class GoogleOAuth2SuccessHandler implements AuthenticationSuccessHandler 
 
   // Redirect to frontend callback
         String redirectUrl =
-                "https://blogging-platform-production-11fe7488.up.railway.app/google-callback.html"
+                "https://articleblogspace.up.railway.app/google-callback.html"
                 + "#userId=" + user.getId()
                 + "&email=" + java.net.URLEncoder.encode(
                         user.getEmail(),

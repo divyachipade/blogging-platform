@@ -150,7 +150,7 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
         	    "http://127.0.0.1:5500",
-        	    "https://blogging-platform-production-11fe7488.up.railway.app"
+        	    "https://articleblogspace.up.railway.app"
         	));
         config.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
