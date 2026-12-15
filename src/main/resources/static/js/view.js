@@ -153,20 +153,15 @@ async function loadPost() {
                     : ""
             }
 
-            <div class="post-body">
-                ${
-                    post.content
-                        ? post.content
-                            .split("\\n")
-                            .map(paragraph =>
-                                paragraph.trim()
-                                    ? `<p>${Blog.escapeHtml(paragraph)}</p>`
-                                    : ""
-                            )
-                            .join("")
-                        : ""
-                }
-            </div>
+
+			<div class="post-body">
+			    ${
+			        post.content
+			            ? formatPostContent(post.content)
+			            : ""
+			    }
+			</div>
+
 
             <div style="
                 margin-top:2rem;
@@ -214,6 +209,56 @@ async function loadPost() {
         }
     }
 }
+
+
+function formatPostContent(content) {
+
+    const headings = [
+        "INTRODUCTION",
+        "WHAT IS VADA PAV?",
+        "INGREDIENTS OF VADA PAV",
+        "HOW IS VADA PAV PREPARED?",
+        "WHY IS VADA PAV SO POPULAR?",
+        "VADA PAV AND MUMBAI CULTURE",
+        "CONCLUSION"
+    ];
+
+    const headingPattern = new RegExp(
+        "(" + headings.map(h =>
+            h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        ).join("|") + ")",
+        "gi"
+    );
+
+    const parts = String(content)
+        .replace(/\r\n?/g, "\n")
+        .split(headingPattern);
+
+    return parts.map(part => {
+
+        const text = part.trim();
+
+        if (!text) return "";
+
+        const isHeading = headings.some(
+            heading => heading.toLowerCase() === text.toLowerCase()
+        );
+
+        if (isHeading) {
+            return `<h2>${Blog.escapeHtml(text)}</h2>`;
+        }
+
+        return text.split(/\n+/)
+            .map(paragraph => paragraph.trim())
+            .filter(Boolean)
+            .map(paragraph =>
+                `<p>${Blog.escapeHtml(paragraph)}</p>`
+            )
+            .join("");
+
+    }).join("");
+}
+
 
 // ========================
 // REFRESH LIKE COUNT
