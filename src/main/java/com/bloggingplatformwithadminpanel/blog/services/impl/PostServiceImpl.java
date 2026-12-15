@@ -79,17 +79,45 @@ public class PostServiceImpl implements PostService {
 		return this.modelMapper.map(newPost, PostDto.class);
 	}
 
-	@Override
-	public PostDto updatePost(PostDto postDto, Long postId) {
-		Post post = this.postRepo.findById(postId)
-				.orElseThrow(() -> new ResourceNotFoundException("Post", "post id", postId));
-		post.setTitle(postDto.getTitle());
-		post.setContent(postDto.getContent());
-		post.setImageName(postDto.getImageName());
 
-		Post updatedPost = this.postRepo.save(post);
-		return this.modelMapper.map(updatedPost, PostDto.class);
-	}
+@Override
+public PostDto updatePost(PostDto postDto, Long postId) {
+
+    Post post = this.postRepo.findById(postId)
+            .orElseThrow(() -> new ResourceNotFoundException(
+                    "Post", "post id", postId));
+
+    post.setTitle(postDto.getTitle());
+    post.setContent(postDto.getContent());
+
+    // Update language
+    if (postDto.getLanguage() != null) {
+        post.setLanguage(postDto.getLanguage());
+    }
+
+    // Update category
+    if (postDto.getCategory() != null &&
+            postDto.getCategory().getCategoryId() != null) {
+
+        Category category = this.categoryRepo.findById(
+                postDto.getCategory().getCategoryId()
+        ).orElseThrow(() -> new ResourceNotFoundException(
+                "Category", "category id",
+                postDto.getCategory().getCategoryId()));
+
+        post.setCategory(category);
+    }
+
+    // Keep old image if no new image is provided
+    if (postDto.getImageName() != null &&
+            !postDto.getImageName().isBlank()) {
+        post.setImageName(postDto.getImageName());
+    }
+
+    Post updatedPost = this.postRepo.save(post);
+
+    return this.modelMapper.map(updatedPost, PostDto.class);
+}
 
 
 	@Override

@@ -255,8 +255,13 @@ async function loadMyBlogs() {
             deleteButton.addEventListener("click", () => {
                 deletePost(post.postId);
             });
+			
+			const editLink = document.createElement("a");
+			editLink.href = `create.html?edit=${encodeURIComponent(post.postId)}`;
+			editLink.className = "btn btn-primary btn-sm";
+			editLink.textContent = "Edit";
 
-            actions.append(readLink, deleteButton);
+            actions.append(readLink, editLink, deleteButton);
             card.appendChild(actions);
             container.appendChild(card);
         });

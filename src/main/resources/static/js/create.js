@@ -4,6 +4,8 @@ const Blog = window.BlogUtils;
 
 document.addEventListener("DOMContentLoaded", async () => {
     const userId = Blog.getUserId();
+	
+	const editPostId = new URLSearchParams(window.location.search).get("edit");
 
 if (!Blog.isLoggedIn() || !userId) {
     Blog.showError("Please login again.");
@@ -92,12 +94,13 @@ if (!Blog.isLoggedIn() || !userId) {
         if (categorySelect.options.length > 0) {
             categorySelect.options[0].textContent = text.category;
         }
-
-        // Update publish button
-        if (!submitButton.disabled) {
-            submitButton.textContent = text.publish;
-        }
-    }
+		// Update publish button
+		if (!submitButton.disabled) {
+		    submitButton.textContent = editPostId
+		        ? "✏️ Update Blog"
+		        : text.publish;
+		}
+		}
 
     // Roman typing to Devanagari when Space is pressed
     // Works for both Marathi and Hindi
@@ -176,6 +179,43 @@ if (!Blog.isLoggedIn() || !userId) {
 
     // Load categories
     await loadCategories();
+	
+	// Load existing post when Edit button is clicked
+	if (editPostId) {
+	    try {
+	        const response = await fetch(
+	            `${Blog.API_BASE}/api/posts/${editPostId}`,
+	            {
+	                method: "GET",
+	                credentials: "include"
+	            }
+	        );
+
+	        if (!response.ok) {
+	            throw new Error("Failed to load post details.");
+	        }
+
+	        const post = await response.json();
+
+	        titleInput.value = post.title || "";
+	        contentInput.value = post.content || "";
+	        languageSelect.value = post.language || "mr";
+
+	        if (post.category?.categoryId) {
+	            categorySelect.value = post.category.categoryId;
+	        }
+
+	        updateLanguageSettings();
+
+	        submitButton.textContent = "Update Blog";
+
+	        document.querySelector("h1").textContent = "✏️ Edit Your Blog";
+
+	    } catch (error) {
+	        console.error("Edit post loading error:", error);
+	        Blog.showError(error.message);
+	    }
+	}
 
     // Update category placeholder when language changes
     languageSelect.addEventListener("change", () => {
@@ -183,103 +223,152 @@ if (!Blog.isLoggedIn() || !userId) {
     });
 
     // Publish blog
-    form.addEventListener("submit", async (e) => {
-        e.preventDefault();
 
-        Blog.clearAllErrors(form);
+	form.addEventListener("submit", async (e) => {
 
-        const categoryId = categorySelect.value;
-        const title = titleInput.value.trim();
-        const content = contentInput.value.trim();
-        const language = languageSelect.value;
-        const imageFile = fileInput?.files[0];
-        const text = translations[language] || translations.en;
+	    e.preventDefault();
 
-        if (!categoryId || !title || !content) {
-            Blog.showError(text.required);
-            return;
-        }
+	    Blog.clearAllErrors(form);
 
-        Blog.setButtonLoading("submitBtn", true);
+	    const categoryId = categorySelect.value;
+	    const title = titleInput.value.trim();
+	    const content = contentInput.value.trim();
+	    const language = languageSelect.value;
+	    const imageFile = fileInput?.files[0];
+	    const text = translations[language] || translations.en;
 
-        try {
-            const postRes = await fetch(
-                `${Blog.API_BASE}/api/users/${userId}/category/${categoryId}/posts`,
-                {
-                    method: "POST",
-                    credentials: "include",
-headers: {
-    "Content-Type": "application/json",
-    "X-XSRF-TOKEN": Blog.getCsrfToken()
-},
-                    body: JSON.stringify({
-                        title,
-                        content,
-                        language
-                    })
-                }
-            );
+	    if (!categoryId || !title || !content) {
+	        Blog.showError(text.required);
+	        return;
+	    }
 
-            if (postRes.status === 401) {
-                throw new Error("Unauthorized - Token issue");
-            }
+	    Blog.setButtonLoading("submitBtn", true);
 
-            if (!postRes.ok) {
-                const err = await postRes.text();
-                throw new Error(err || "Failed to create post");
-            }
+	    try {
 
-            const postData = await postRes.json();
-            const postId = postData.postId;
+	        let postId;
 
-            // Upload image if selected
-            if (imageFile && postId) {
-                const fd = new FormData();
-                fd.append("image", imageFile);
+	        // Edit existing post
+	        if (editPostId) {
 
-                const imageRes = await fetch(
-    `${Blog.API_BASE}/api/post/image/upload/${postId}`,
-    {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "X-XSRF-TOKEN": Blog.getCsrfToken()
-        },
-        body: fd
-    }
-);
+	            const postRes = await fetch(
+	                `${Blog.API_BASE}/api/posts/${editPostId}`,
+	                {
+	                    method: "PUT",
+	                    credentials: "include",
+	                    headers: {
+	                        "Content-Type": "application/json",
+	                        "X-XSRF-TOKEN": Blog.getCsrfToken()
+	                    },
+	                    body: JSON.stringify({
+	                        title,
+	                        content,
+	                        language,
+	                        category: {
+	                            categoryId: Number(categoryId)
+	                        }
+	                    })
+	                }
+	            );
 
-                if (!imageRes.ok) {
-                    throw new Error(text.imageError);
-                }
-            }
+	            if (postRes.status === 401) {
+	                throw new Error("Unauthorized - Token issue");
+	            }
 
-            Blog.showSuccess(text.success);
+	            if (!postRes.ok) {
+	                const err = await postRes.text();
+	                throw new Error(err || "Failed to update post");
+	            }
 
-            setTimeout(() => {
-                window.location.href = `view.html?id=${postId}`;
-            }, 1000);
+	            postId = editPostId;
 
-        } catch (err) {
-            console.error(err);
-            Blog.showError(err.message);
+	        } else {
 
-            if (err.message.includes("Unauthorized")) {
-                localStorage.clear();
-                window.location.href = "login.html";
-                return;
-            }
+	            // Create new post
+	            const postRes = await fetch(
+	                `${Blog.API_BASE}/api/users/${userId}/category/${categoryId}/posts`,
+	                {
+	                    method: "POST",
+	                    credentials: "include",
+	                    headers: {
+	                        "Content-Type": "application/json",
+	                        "X-XSRF-TOKEN": Blog.getCsrfToken()
+	                    },
+	                    body: JSON.stringify({
+	                        title,
+	                        content,
+	                        language
+	                    })
+	                }
+	            );
 
-            Blog.setButtonLoading(
-                "submitBtn",
-                false,
-                text.publish
-            );
+	            if (postRes.status === 401) {
+	                throw new Error("Unauthorized - Token issue");
+	            }
 
-            updateLanguageSettings();
-        }
-    });
-});
+	            if (!postRes.ok) {
+	                const err = await postRes.text();
+	                throw new Error(err || "Failed to create post");
+	            }
+
+	            const postData = await postRes.json();
+	            postId = postData.postId;
+	        }
+
+	        // Upload image if selected
+	        if (imageFile && postId) {
+
+	            const fd = new FormData();
+	            fd.append("image", imageFile);
+
+	            const imageRes = await fetch(
+	                `${Blog.API_BASE}/api/post/image/upload/${postId}`,
+	                {
+	                    method: "POST",
+	                    credentials: "include",
+	                    headers: {
+	                        "X-XSRF-TOKEN": Blog.getCsrfToken()
+	                    },
+	                    body: fd
+	                }
+	            );
+
+	            if (!imageRes.ok) {
+	                throw new Error(text.imageError);
+	            }
+	        }
+
+	        Blog.showSuccess(
+	            editPostId
+	                ? "Post updated successfully 🎉"
+	                : text.success
+	        );
+
+	        setTimeout(() => {
+	            window.location.href = `view.html?id=${postId}`;
+	        }, 1000);
+
+	    } catch (err) {
+
+	        console.error(err);
+	        Blog.showError(err.message);
+
+	        if (err.message.includes("Unauthorized")) {
+	            window.location.href = "login.html";
+	            return;
+	        }
+
+	        Blog.setButtonLoading(
+	            "submitBtn",
+	            false,
+	            editPostId ? "Update Blog" : text.publish
+	        );
+
+	        updateLanguageSettings();
+	    }
+
+	});
+
 
 // Load categories from backend
 async function loadCategories() {
@@ -324,3 +413,4 @@ async function loadCategories() {
         Blog.showError("Failed to load categories");
     }
 }
+});
